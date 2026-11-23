@@ -887,6 +887,103 @@ ol {
   box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.95);
 }
 
+/* 主推作品：横跨整行的宽卡片，图左文右 */
+.work--feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: stretch;
+  border-color: rgba(56, 189, 248, 0.22);
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.06), transparent 46%),
+    var(--card);
+}
+
+.work--feature:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.work--feature .work__media {
+  aspect-ratio: auto;
+  min-height: 320px;
+}
+
+.work--feature .work__media img {
+  position: absolute;
+  inset: 0;
+}
+
+/* 亮色截图向右压暗，和深色文字面板接得上 */
+.work--feature .work__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 52%, rgba(11, 18, 32, 0.52));
+}
+
+.work--feature .work__body {
+  justify-content: center;
+  padding: 38px 38px 34px;
+}
+
+.work--feature h3 {
+  margin-bottom: 10px;
+  font-size: 23px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.work--feature .work__desc {
+  display: block;
+  min-height: 0;
+  margin-bottom: 20px;
+  overflow: visible;
+  font-size: 14.2px;
+  line-height: 1.85;
+  -webkit-line-clamp: unset;
+}
+
+/* 数据条：把"做了什么"换成可读的量 */
+.work__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 0;
+  margin: 0 0 18px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.work__stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.work__stats li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.work__stats b {
+  color: #eaf6ff;
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.work__stats span {
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
 .work__media {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -1143,6 +1240,24 @@ html.js .reveal.is-in {
   .hero__art {
     max-width: 320px;
   }
+
+  /* 主推作品：这个宽度以下两栏会挤扁封面，改上下堆叠 */
+  .work--feature {
+    grid-template-columns: 1fr;
+  }
+
+  .work--feature .work__media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .work--feature .work__body {
+    padding: 28px 26px 28px;
+  }
+
+  .work--feature h3 {
+    font-size: 20px;
+  }
 }
 
 /* 平板：卡片、图片墙降为两列 */
@@ -1154,6 +1269,19 @@ html.js .reveal.is-in {
 
   .life {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 主推作品数据条：小屏改两列两行 */
+@media (max-width: 560px) {
+  .work__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 0;
+  }
+
+  .work__stats li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
