@@ -114,6 +114,26 @@ ol {
   border-radius: 4px;
 }
 
+/* 跳转链接：键盘用户第一次按 Tab 时滑出 */
+.skip {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 120;
+  padding: 10px 20px;
+  border-radius: 0 0 10px 10px;
+  background: var(--accent);
+  color: #062033;
+  font-size: 14px;
+  font-weight: 600;
+  transform: translate(-50%, -110%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skip:focus {
+  transform: translate(-50%, 0);
+}
+
 .container {
   width: 100%;
   max-width: var(--wrap);
