@@ -64,6 +64,11 @@
       progress.style.width = (ratio * 100).toFixed(2) + "%";
     }
 
+    // 离开首屏后，导航底色加深
+    if (nav) {
+      nav.classList.toggle("is-scrolled", scrollTop > 24);
+    }
+
     var navH = nav ? nav.offsetHeight : 68;
     var line = scrollTop + navH + 90;
     var current = "";
