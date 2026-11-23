@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="个人主页第一版 封面">
+  <defs>
+    <linearGradient id="p1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.55" stop-color="#121e37"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <radialGradient id="p1glow" cx="0.8" cy="0.15" r="0.65">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p1grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#p1bg)"/>
+  <rect width="1200" height="750" fill="url(#p1grid)"/>
+  <rect width="1200" height="750" fill="url(#p1glow)"/>
+
+  <!-- 背景装饰 -->
+  <circle cx="1010" cy="640" r="260" fill="none" stroke="#38bdf8" stroke-opacity="0.10" stroke-width="1.5"/>
+  <circle cx="1010" cy="640" r="180" fill="none" stroke="#818cf8" stroke-opacity="0.10" stroke-width="1.5"/>
+  <text x="1128" y="712" font-family="'Segoe UI',Arial,sans-serif" font-size="260" font-weight="700"
+        fill="none" stroke="#38bdf8" stroke-opacity="0.14" text-anchor="end">01</text>
+
+  <!-- 左侧文字 -->
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <rect x="96" y="150" width="54" height="3" fill="#38bdf8"/>
+    <text x="96" y="196" font-family="'Segoe UI',Arial,sans-serif" font-size="15" letter-spacing="5"
+          fill="#7dd3fc">WORK / 01</text>
+    <text x="96" y="272" font-size="46" font-weight="700" fill="#f8fafc">个人主页</text>
+    <text x="96" y="330" font-size="46" font-weight="700" fill="#f8fafc">第一版</text>
+    <text x="96" y="386" font-size="18" fill="#94a3b8">单页滚动 · 六个板块 · 手写实现</text>
+
+    <g font-size="14" fill="#7dd3fc" letter-spacing="1.5">
+      <rect x="96" y="424" width="78" height="34" rx="17" fill="#38bdf8" fill-opacity="0.10"
+            stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="135" y="446" text-anchor="middle">HTML</text>
+      <rect x="186" y="424" width="68" height="34" rx="17" fill="#38bdf8" fill-opacity="0.10"
+            stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="220" y="446" text-anchor="middle">CSS</text>
+      <rect x="266" y="424" width="110" height="34" rx="17" fill="#38bdf8" fill-opacity="0.10"
+            stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="321" y="446" text-anchor="middle">JavaScript</text>
+    </g>
+  </g>
+
+  <!-- 右侧：页面窗口 -->
+  <g>
+    <rect x="618" y="146" width="440" height="420" rx="16" fill="#16213a" stroke="#334155"/>
+    <path d="M618 190 H1058" stroke="#334155"/>
+    <circle cx="644" cy="168" r="5" fill="#475569"/>
+    <circle cx="662" cy="168" r="5" fill="#475569"/>
+    <circle cx="680" cy="168" r="5" fill="#475569"/>
+
+    <rect x="646" y="216" width="180" height="14" rx="7" fill="#38bdf8" fill-opacity="0.75"/>
+    <rect x="646" y="246" width="120" height="10" rx="5" fill="#334155"/>
+    <rect x="646" y="292" width="270" height="8" rx="4" fill="#2b3a55"/>
+    <rect x="646" y="312" width="230" height="8" rx="4" fill="#2b3a55"/>
+
+    <rect x="646" y="356" width="180" height="150" rx="10" fill="#0f1a30" stroke="#2b3a55"/>
+    <rect x="846" y="356" width="180" height="150" rx="10" fill="#0f1a30" stroke="#2b3a55"/>
+    <rect x="646" y="436" width="110" height="10" rx="5" fill="#334155"/>
+    <rect x="846" y="436" width="110" height="10" rx="5" fill="#334155"/>
+
+    <circle cx="1000" cy="196" r="0" fill="none"/>
+  </g>
+  <g>
+    <rect x="596" y="404" width="150" height="112" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <rect x="618" y="430" width="68" height="10" rx="5" fill="#38bdf8"/>
+    <rect x="618" y="452" width="104" height="8" rx="4" fill="#3a4a68"/>
+    <rect x="618" y="470" width="84" height="8" rx="4" fill="#3a4a68"/>
+  </g>
+</svg>

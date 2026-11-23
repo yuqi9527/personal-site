@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="随手拍 主题封面">
+  <defs>
+    <linearGradient id="l6bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="0.5" stop-color="#131d33"/>
+      <stop offset="1" stop-color="#0a1120"/>
+    </linearGradient>
+    <pattern id="l6grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#l6bg)"/>
+  <rect width="800" height="800" fill="url(#l6grid)"/>
+
+  <!-- 取景框四角 -->
+  <g stroke="#38bdf8" stroke-opacity="0.8" stroke-width="3" fill="none">
+    <path d="M170 260 V210 H230"/>
+    <path d="M570 210 H630 V260"/>
+    <path d="M630 500 V550 H570"/>
+    <path d="M230 550 H170 V500"/>
+  </g>
+
+  <!-- 中心对焦 -->
+  <g>
+    <rect x="352" y="336" width="96" height="96" fill="none" stroke="#f8fafc" stroke-opacity="0.55"
+          stroke-width="1.5"/>
+    <path d="M400 320 V336 M400 432 V448 M336 384 H352 M448 384 H464"
+          stroke="#f8fafc" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="400" cy="384" r="6" fill="#38bdf8"/>
+  </g>
+
+  <!-- 三等分线 -->
+  <g stroke="#94a3b8" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 8">
+    <path d="M323 210 V550"/><path d="M477 210 V550"/>
+    <path d="M170 323 H630"/><path d="M170 445 H630"/>
+  </g>
+
+  <!-- 快门参数 -->
+  <g font-family="'Segoe UI',Arial,sans-serif" font-size="13" fill="#64748b" letter-spacing="2">
+    <text x="170" y="600">1/250  ·  f2.8  ·  ISO 400</text>
+    <text x="630" y="600" text-anchor="end">RAW</text>
+  </g>
+
+  <text x="120" y="150" font-family="'Segoe UI',Arial,sans-serif" font-size="13" letter-spacing="6"
+        fill="#7dd3fc">SNAP</text>
+  <text x="680" y="150" font-family="'Segoe UI',Arial,sans-serif" font-size="13" letter-spacing="4"
+        fill="#475569" text-anchor="end">06 / 06</text>
+</svg>
