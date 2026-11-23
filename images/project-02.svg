@@ -24,9 +24,9 @@
     <rect x="96" y="150" width="54" height="3" fill="#818cf8"/>
     <text x="96" y="196" font-family="'Segoe UI',Arial,sans-serif" font-size="15" letter-spacing="5"
           fill="#a5b4fc">WORK / 02</text>
-    <text x="96" y="272" font-size="44" font-weight="700" fill="#f8fafc">响应式布局</text>
-    <text x="96" y="328" font-size="44" font-weight="700" fill="#f8fafc">复刻练习</text>
-    <text x="96" y="382" font-size="18" fill="#94a3b8">照着设计稿做，练的是断点，不是像素</text>
+    <text x="96" y="272" font-size="44" font-weight="700" fill="#f8fafc">响应式</text>
+    <text x="96" y="328" font-size="44" font-weight="700" fill="#f8fafc">后台页复刻</text>
+    <text x="96" y="382" font-size="18" fill="#94a3b8">照着后台界面做，练的是断点，不是像素</text>
 
     <g font-size="14" fill="#a5b4fc" letter-spacing="1.5">
       <rect x="96" y="420" width="88" height="34" rx="17" fill="#818cf8" fill-opacity="0.10"
