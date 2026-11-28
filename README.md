@@ -27,7 +27,7 @@
 ├── style.css       全部样式
 ├── main.js         全部交互
 ├── favicon.ico     浏览器标签页图标
-  ├── images/         图片素材
+├── images/         图片素材
 │   ├── avatar.jpg        头像（800×800）
 │   ├── project-00.png    作品封面·云中之旅（1280×720，游戏截图）
 │   ├── project-01~03.svg 作品封面（1200×750，矢量）
@@ -58,11 +58,73 @@
 
 ## 部署
 
-纯静态站点，把整个目录放到服务器上，用 Nginx 指向该目录即可：
+纯静态站点，不需要 Node.js、不需要数据库、不需要任何运行时环境。服务器上只需要 Nginx 和 git，全程命令行完成。
 
-1. 上传文件到服务器，例如 `/var/www/site`
-2. Nginx 配置 `root /var/www/site;`，`index index.html;`
-3. `nginx -t` 检查语法，`systemctl reload nginx` 生效
-4. 浏览器访问服务器公网 IP
+### 1. 安装 Nginx
 
-不需要 Node.js、不需要数据库、不需要任何运行时环境。
+```bash
+sudo apt update && sudo apt install -y nginx git
+sudo systemctl enable --now nginx
+nginx -v
+```
+
+### 2. 拉取代码
+
+```bash
+sudo git clone https://github.com/<用户名>/<仓库名>.git /var/www/personal-site
+sudo chmod -R o+rX /var/www/personal-site
+```
+
+服务器上的代码只读，所有修改都在本地完成后 push，服务器只执行 `git pull`。
+
+### 3. 配置站点
+
+新建 `/etc/nginx/sites-available/personal-site`：
+
+```nginx
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/personal-site;
+    index index.html;
+    charset utf-8;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # 仓库里的 .git 不对公网开放
+    location ~ /\.(git|gitignore) {
+        deny all;
+        return 404;
+    }
+}
+```
+
+```bash
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo ln -sf /etc/nginx/sites-available/personal-site /etc/nginx/sites-enabled/personal-site
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+### 4. 放行端口并访问
+
+```bash
+sudo ufw allow 80/tcp
+curl -I http://127.0.0.1
+```
+
+云服务器还需要在控制台安全组入方向放行 TCP 80——安全组和系统防火墙是两套规则，只开其中一个外部仍然访问不到。
+
+### 5. 后续更新
+
+```bash
+# 本地
+git add -A && git commit -m "..." && git push
+
+# 服务器
+sudo git -C /var/www/personal-site pull
+```
+
+Nginx 直接读文件，`pull` 完刷新浏览器就是新版，不需要 reload。
