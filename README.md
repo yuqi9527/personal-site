@@ -4,6 +4,8 @@
 
 面向课程《开发工具与工程实践》期末作品，同时也是我自己的第一版个人主页。
 
+- **仓库**：<https://github.com/yuqi9527/personal-site>
+
 ## 项目简介
 
 - **形式**：单页滚动，6 个板块（首屏 / 关于 / 技能 / 作品 / 生活 / 联系）
@@ -71,7 +73,7 @@ nginx -v
 ### 2. 拉取代码
 
 ```bash
-sudo git clone https://github.com/<用户名>/<仓库名>.git /var/www/personal-site
+sudo git clone https://github.com/yuqi9527/personal-site.git /var/www/personal-site
 sudo chmod -R o+rX /var/www/personal-site
 ```
 
